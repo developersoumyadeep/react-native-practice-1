@@ -1,16 +1,23 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
-export default function TodoItem({ text }) {
+export default function TodoItem({ text, onPress }) {
   return (
-    <View style={styles.todoItemContainer}>
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.todoItemContainer,
+        pressed && { opacity: 0.7 },
+      ]}
+    >
       <Text style={styles.todoText}>{text}</Text>
-    </View>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   todoItemContainer: {
-    marginBlock: 8,
+    marginTop: 8,
+    marginBottom: 8,
     padding: 16,
     backgroundColor: "purple",
     borderRadius: 8,
